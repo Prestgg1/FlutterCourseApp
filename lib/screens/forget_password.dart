@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:go_router/go_router.dart';
 
 class ResetPasswordPage extends StatefulWidget {
   const ResetPasswordPage({super.key});
@@ -144,6 +145,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                                         ),
                                       ),
                                     );
+                                    context.push('/otp');
                                   }
                                 },
                                 style: ElevatedButton.styleFrom(

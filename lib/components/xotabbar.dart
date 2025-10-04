@@ -2,23 +2,35 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class XoBottomNavBar extends StatelessWidget {
-  final int currentIndex;
-
-  const XoBottomNavBar({super.key, required this.currentIndex});
+  const XoBottomNavBar({super.key});
 
   @override
   Widget build(BuildContext context) {
     final items = [
-      _NavItem("Ana Sayfa", Icons.home, "/"),
-      _NavItem("Dersler", Icons.smart_display, "/dersler"),
-      _NavItem("Profil", Icons.person, "/profil"),
-      _NavItem("Ayarlar", Icons.settings, "/ayarlar"),
+      _NavItem("Ana Səhifə", Icons.home, "/"),
+      _NavItem("Dərslər", Icons.smart_display, "/dersler"),
+      _NavItem("Profil", Icons.person, "/profile"),
+      _NavItem("Parametrlər", Icons.settings, "/settings"),
     ];
+
+    // ✅ Aktiv route-u tapırıq
+    final currentLocation = GoRouterState.of(context).uri.path;
+
+    // ✅ Aktiv index-i təyin edirik
+    int currentIndex = 0;
+    for (int i = 0; i < items.length; i++) {
+      if (currentLocation == items[i].route) {
+        currentIndex = i;
+        break;
+      }
+    }
 
     return BottomNavigationBar(
       currentIndex: currentIndex,
       onTap: (index) {
-        context.go(items[index].route); // ✅ go_router ilə keçid
+        if (currentLocation != items[index].route) {
+          context.go(items[index].route); // ✅ go_router ilə keçid
+        }
       },
       backgroundColor: const Color(0xFFFCF9F4),
       type: BottomNavigationBarType.fixed,
@@ -49,6 +61,5 @@ class _NavItem {
   final String label;
   final IconData icon;
   final String route;
-
   _NavItem(this.label, this.icon, this.route);
 }

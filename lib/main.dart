@@ -2,12 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:toastification/toastification.dart';
+import 'package:xoacaedemyflutter/layout/authedlayout.dart';
 import 'package:xoacaedemyflutter/layout/mainlayout.dart';
 import 'package:xoacaedemyflutter/screens/forget_password.dart';
 import 'package:xoacaedemyflutter/screens/home.dart';
 import 'package:xoacaedemyflutter/screens/login.dart';
+import 'package:xoacaedemyflutter/screens/otp.dart';
+import 'package:xoacaedemyflutter/screens/password_reset.dart';
+import 'package:xoacaedemyflutter/screens/profile.dart';
 import 'package:xoacaedemyflutter/screens/register.dart';
 import 'package:xoacaedemyflutter/screens/registertype.dart';
+import 'package:xoacaedemyflutter/screens/settings.dart';
 import 'package:xoacaedemyflutter/servives/auth/authbloc.dart';
 import 'package:xoacaedemyflutter/servives/auth/authevent.dart';
 
@@ -28,20 +33,38 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final GoRouter router = GoRouter(
-      initialLocation: "/login",
+      initialLocation: "/password_reset",
       routes: [
         ShellRoute(
-          builder: (context, state, child) => const HomeLayout(),
+          builder: (context, state, child) => MainLayout(child: child),
           routes: [
-            GoRoute(
-              path: '/home',
-              builder: (context, state) => const HomePage(),
+            ShellRoute(
+              builder: (context, state, child) => AuthedLayout(child: child),
+              routes: [
+                GoRoute(
+                  path: '/profile',
+                  builder: (context, state) => const ProfilePage(),
+                ),
+              ],
             ),
+            GoRoute(
+              path: '/settings',
+              builder: (context, state) => const SettingsPage(),
+            ),
+            GoRoute(path: '/', builder: (context, state) => const HomePage()),
           ],
         ),
         GoRoute(
           path: '/forget_password',
           builder: (context, state) => const ResetPasswordPage(),
+        ),
+        GoRoute(
+          path: '/otp',
+          builder: (context, state) => const OtpVerificationPage(),
+        ),
+        GoRoute(
+          path: '/password_reset',
+          builder: (context, state) => const PasswordResetPage(),
         ),
         GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
         GoRoute(
